@@ -1,7 +1,7 @@
 def top_prices(prices, k):
     # Trả về k giá cao nhất, từ cao xuống thấp.
     # Danh sách prices phải giữ nguyên thứ tự niêm yết (màn hình gian hàng dùng thứ tự này).
-    prices.sort(reverse=False)
+    prices.sort(reverse=True)
     return prices[:k]
 
 
@@ -18,7 +18,7 @@ def average_price(prices):
 
 def cheapest_after_discount(prices, percent):
     # Giá thấp nhất sau khi giảm percent% (làm tròn xuống đồng). Không được sửa danh sách prices.
-    discounted = prices
+    discounted = prices[:]
     for i in range(len(discounted)):
         discounted[i] = discounted[i] * (100 - percent) // 100
     return min(discounted)
