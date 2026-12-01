@@ -1,19 +1,19 @@
 def top_prices(prices, k):
     # Trả về k giá cao nhất, từ cao xuống thấp.
     # Danh sách prices phải giữ nguyên thứ tự niêm yết (màn hình gian hàng dùng thứ tự này).
-    prices.sort(reverse=True)
-    return prices[:k]
+    pricesorted = prices[:]
+    pricesorted = sorted(pricesorted, reverse=True)
+    return pricesorted[:k]
 
 
 def average_price(prices):
     # Giá trung bình. Gian hàng chưa có sản phẩm thì trả về None. Chỉ cần bộ nhớ phụ O(1).
-    copy = prices[:]
     total = 0
-    if len(copy) == 0:
+    if len(prices) == 0:
         return None
-    for p in copy:
+    for p in prices:
         total += p
-    return total / len(copy)
+    return total / len(prices)
 
 
 def cheapest_after_discount(prices, percent):
